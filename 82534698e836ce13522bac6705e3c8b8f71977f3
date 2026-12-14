@@ -1,0 +1,36 @@
+{
+ "schema": 2,
+ "student": "P76151636",
+ "email": "155049733+chenIsAvailable@users.noreply.github.com",
+ "head": "82534698e836ce13522bac6705e3c8b8f71977f3",
+ "base": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "upstream": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala"
+ ],
+ "change_sha256": "83ad381173793ae3c749fe793c2ec5a3050c509aa4548be1b14a8a64549acb2f",
+ "questions": [
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+   "line": 69,
+   "exercise": "1.4",
+   "quote": "  transfers := d.jal || d.jalr || (d.branch && branch_unit.io.taken)",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "1.consider a `BEQ x1, x2, offset` instruction where `x1 = x2`.The result is `transfers = true`indicating that the processor must redirect the PC to the branch target instead of executing the next sequential instruction.\n\n* `d.jal = false`\n* `d.jalr = false`\n* `d.branch = true`\n* `branch_unit.io.taken = true`\n\nA branch-related test involving a taken conditional branch (such as `BEQ`) would fail.\nIf the branch condition is true but `transfers` incorrectly evaluates to `false`, the processor will not jump to the branch target. It will continue executing the next sequential instruction, resulting in incorrect program execution."
+  },
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+   "line": 84,
+   "exercise": "1.2",
+   "quote": "  val is_fence_i = io.inst(14, 12) === \"b001\".U && io.inst(6, 0) === \"b0001111\".U",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "For example, consider a RISC-V `FENCE.I` instruction:\ninst = 0x0000100F\nThe instruction fields are:\n\n* `io.inst(14, 12) = 001`\n* `io.inst(6, 0) = 0001111`\n\nis_fence_i := (001 === 001) && (0001111 === 0001111)\n            := true\nherefore, is_fence_i = true, meaning the processor correctly recognizes the instruction as FENCE.I.\n2. Which test or program of the task fails if the line is wrong, and how?\nThe instruction decoding test for `FENCE.I` would fail.\nIf this condition is incorrect, the processor may fail to recognize `FENCE.I` and treat it as an unknown or ordinary instruction. As a result, the required instruction cache synchronization operation may not be performed, potentially causing the processor to execute outdated instruction contents."
+  }
+ ],
+ "answered_at": "2026-12-14T22:13:43+0800"
+}
