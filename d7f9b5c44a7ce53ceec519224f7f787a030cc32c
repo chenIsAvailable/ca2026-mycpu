@@ -1,0 +1,32 @@
+{
+ "schema": 2,
+ "student": "P76151636",
+ "email": "155049733+chenIsAvailable@users.noreply.github.com",
+ "head": "d7f9b5c44a7ce53ceec519224f7f787a030cc32c",
+ "base": "63d46a6ca1b9727a52df40c7b18419d615a290ea",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala"
+ ],
+ "change_sha256": "74b0e8708c7783a32b2f1250960da7518cc06ccdf00d9606dd94f0d22a878f8e",
+ "questions": [
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+   "line": 46,
+   "exercise": "1.7",
+   "quote": "    io.core.resp.valid := Mux1H(select, io.devices.map(_.resp.valid))",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This line determines whether the CPU's response is valid. When a selected device's `resp.valid` signal is `1`, the CPU's `io.core.resp.valid` signal also becomes `1`.\n\nIt takes effect in the same clock cycle because it is combinational logic.\n\nFor example, when `io.devices(1).resp.valid = 1` (UART)."
+  },
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+   "line": 97,
+   "exercise": "1.2",
+   "quote": "  d.rd_source := Mux(d.load, RdSource.Load, Mux(d.jal || d.jalr, RdSource.Link, RdSource.Alu))",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "When the input instruction is `jalr`, this line sets `d.rd_source` to `RdSource.Link`, which selects PC + 4 as the value written to the destination register.\n\nIf `jalr` is omitted from the condition, the `jalr` instruction test will fail because the destination register will receive the wrong value instead of PC + 4."
+  }
+ ],
+ "answered_at": "2026-12-15T14:48:54+0800"
+}
