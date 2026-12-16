@@ -260,7 +260,11 @@ class CsrFile(mtvecReset: Long = 0x80000000L) extends Module {
   // value `rdata` and from `operand` (the source register, or the zero-extended immediate), for
   // each of the three operations of `CsrOp` (Unprivileged spec, "Zicsr" extension, the
   // descriptions of CSRRW, CSRRS and CSRRC; bootcamp 2.3 for `MuxLookup` and bitwise operators).
-  val wdata = ?
+  val wdata = MuxLookup(cmd.op, 0.U)(Seq(
+  CsrOp.Rw -> operand,
+  CsrOp.Rs -> (rdata | operand),
+  CsrOp.Rc -> (rdata & ~operand)
+))
   io.csr.wdata := wdata
 
   val trap_taken = io.trap.exception || io.trap.interrupt
@@ -272,7 +276,10 @@ class CsrFile(mtvecReset: Long = 0x80000000L) extends Module {
   // at `addr`; which addresses are read-only is a property of the address (Privileged spec §2.1,
   // "CSR Address Mapping Conventions"). A CSR whose fields are hardwired or WARL is not
   // read-only in this sense: writing it is legal (handout §T3.1).
-  ?
+  writes := cmd.op === CsrOp.Rw || cmd.rs1 =/= 0.U
+val read_only = addr(11, 10) === "b11".U
+io.csr.illegal := (!exists || (read_only && writes)) && io.csr.cmd.valid
+io.csr.write   := io.csr.cmd.valid && writes && !io.csr.illegal && !trap_taken
 
   /** Whether the instruction writes the CSR at `a` in this cycle. */
   def writes_to(a: Int): Bool = io.csr.write && addr === a.U
@@ -347,7 +354,10 @@ class CsrFile(mtvecReset: Long = 0x80000000L) extends Module {
   // saved and leaves the saved copy in the state the specification gives it. `MPP` is hardwired
   // in an M-mode-only hart and needs nothing (Privileged spec §3.1.6.1, "Privilege and Global
   // Interrupt-Enable Stack in mstatus register", and §3.3.2, "Trap-Return Instructions").
-  ?
+  when(mret_taken) {
+  mstatus_mie  := mstatus_mpie
+  mstatus_mpie := true.B
+}
 
   // [CA26: Exercise 3.4] Where a trap goes
   // Contract: `io.trap.handler_pc` is the address of the handler by `mtvec` (`mtvec_base` is
@@ -374,7 +384,14 @@ class CsrFile(mtvecReset: Long = 0x80000000L) extends Module {
   // high, and what `mtval` gets). Nothing else writes these registers in such a cycle: a CSR
   // write and an `mret` are canceled above (Privileged spec §3.1.6.1 for `mstatus`, §3.1.14
   // `mepc`, §3.1.15 `mcause` and its Interrupt bit, §3.1.16 `mtval`; handout §T3.2).
-  ?
+  when(trap_taken) {
+  mepc             := io.trap.epc
+  mcause_interrupt := io.trap.interrupt
+  mcause_code      := Mux(io.trap.interrupt, irq_cause, io.trap.cause)
+  mtval            := Mux(io.trap.interrupt, 0.U, io.trap.tval)
+  mstatus_mpie     := mstatus_mie
+  mstatus_mie      := false.B
+}
 }
 
 object CsrFile {
