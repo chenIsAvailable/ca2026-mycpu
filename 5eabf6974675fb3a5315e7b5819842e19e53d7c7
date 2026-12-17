@@ -1,0 +1,33 @@
+{
+ "schema": 2,
+ "student": "P76151636",
+ "email": "p76151636@gs.ncku.edu.tw",
+ "head": "5eabf6974675fb3a5315e7b5819842e19e53d7c7",
+ "base": "a1369d34ca6e0bc48f589e3dc52343067ff75ee6",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala"
+ ],
+ "change_sha256": "492e33ff3c687484cf68c5869bc1d08f6e2c677cbe471e6928bcb9e41b573272",
+ "questions": [
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+   "line": 93,
+   "exercise": "4.8",
+   "quote": "    dropping := in_flight",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "`dropping := in_flight` records how many outstanding fetch requests still need to be discarded when a flush occurs.\n\nIts value matters in the following clock cycles, when the responses from those old requests arrive.\n\nThe signal `keep` reads `dropping` to determine whether an incoming response should be kept or discarded."
+  },
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+   "line": 475,
+   "exercise": "4.4",
+   "quote": "  serial_wait   := serializing && (ex.valid || mem.valid)",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "`serial_wait := serializing && (ex.valid || mem.valid)` determines whether an instruction that serializes execution must wait in ID until all older instructions in EX and MEM have completed.\n\nIts value matters in the current clock cycle, when ID decides whether to issue the instruction.\n\nThe signal `id_issue` reads `serial_wait` to prevent the instruction from leaving ID while older instructions are still in EX or MEM."
+  }
+ ],
+ "answered_at": "2026-12-18T03:24:45+0800"
+}
