@@ -1,0 +1,32 @@
+{
+ "schema": 2,
+ "student": "P76151636",
+ "email": "p76151636@gs.ncku.edu.tw",
+ "head": "a146e5a684979c96cb4d23e543194acefcf829a6",
+ "base": "5eabf6974675fb3a5315e7b5819842e19e53d7c7",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "software/programs/quiz-enc/routines.S"
+ ],
+ "change_sha256": "d09df22b6415e6024e18ebffc574ed8afd5678d29ea49bb98d7da75376f46f93",
+ "questions": [
+  {
+   "file": "software/programs/quiz-enc/routines.S",
+   "line": 78,
+   "exercise": null,
+   "quote": "    srli    t0, a1, 12",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "`srli t0, a1, 12` shifts the offset right by 12 bits, moving off[19:12] into the lowest 8 bits of t0. The following `andi` extracts these 8 bits, and `slli` moves them to instruction bits 19:12.\n\nWithout this instruction, the routine would use fewer cycles because one instruction would be eliminated. However, the encoding would be incorrect unless the shift were replaced by another equivalent operation."
+  },
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+   "line": 94,
+   "exercise": "1.6",
+   "quote": "  io.dmem.req.valid := io.enable && io.access",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "For example, when `io.store = true`, `io.misaligned = false`, and `io.enable = false`, `io.access` is true, but `io.dmem.req.valid` must be false.\n\nThis prevents memory requests from being sent when the access is not enabled. If the `io.enable` condition is omitted, a request may be sent even when the CPU has not enabled the memory access. The MemoryAccess test checking for stray requests would fail because it would observe an unexpected valid request."
+  }
+ ],
+ "answered_at": "2026-12-18T05:25:13+0800"
+}
