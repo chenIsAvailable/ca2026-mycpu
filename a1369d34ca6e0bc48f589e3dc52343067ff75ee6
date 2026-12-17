@@ -1,0 +1,33 @@
+{
+ "schema": 2,
+ "student": "P76151636",
+ "email": "155049733+chenIsAvailable@users.noreply.github.com",
+ "head": "a1369d34ca6e0bc48f589e3dc52343067ff75ee6",
+ "base": "ebae66c0860fa3b9559f7674928737660695b6a6",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala"
+ ],
+ "change_sha256": "57f6f84cae1190bef2804fd514ebc348d6064606df5ade26ae748dea8632938c",
+ "questions": [
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+   "line": 79,
+   "exercise": "4.2",
+   "quote": "    case Variant.Stall       => io.id.valid && (reads(io.ex) || reads(io.mem))",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "For example, let `io.id.valid = true`, `reads(io.ex) = true`, and `reads(io.mem) = false`. Then the expression evaluates to `true`, so `io.stall = true`.\n\nIf this line is wrong, `HazardSpec` may fail because the actual stall count will differ from the expected stall count when an instruction depends on a producer in EX or MEM."
+  },
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala",
+   "line": 66,
+   "exercise": "4.1",
+   "quote": "    }.elsewhen(enable) {",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This line decides whether the pipeline register should be updated with `next` when `flush` is false. If `enable` is true, it updates the register at the next clock edge; otherwise, it keeps its previous value.\n\nThe value matters at the clock edge. The downstream stage reads the register's `valid` and `bits` signals."
+  }
+ ],
+ "answered_at": "2026-12-17T21:06:41+0800"
+}
