@@ -1,0 +1,33 @@
+{
+ "schema": 2,
+ "student": "P76151636",
+ "email": "155049733+chenIsAvailable@users.noreply.github.com",
+ "head": "f162c8deddae6337226b9194704d6bbddf178487",
+ "base": "06b75a0b5e01327e6f31ae5f110af555c6957f98",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-nn/routines.S",
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "f0eea37c376d3e5e9dea557d9a011db39e569974d98ebfafb6cd7a619a70a2e6",
+ "questions": [
+  {
+   "file": "software/programs/quiz-sine/routines.S",
+   "line": 33,
+   "exercise": null,
+   "quote": "    andi    t1, a0, 2047",
+   "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
+   "answer": "`andi t1, a0, 2047` reads `a0` and writes `t1`. It does not modify `a0`.\n\nBoth are caller-saved registers. No need to save or restore them. Callee-saved registers (`s0–s11`) must be restored if modified."
+  },
+  {
+   "file": "software/programs/quiz-arith/routines.S",
+   "line": 118,
+   "exercise": null,
+   "quote": "    blt     a0, a1, smin_done",
+   "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
+   "answer": "`blt a0, a1, smin_done` reads `a0` and `a1`. It does not write to any register.\n\nBoth are caller-saved registers. No need to save or restore them. The routine must preserve any callee-saved registers (`s0–s11`) if modified."
+  }
+ ],
+ "answered_at": "2026-12-18T16:06:44+0800"
+}
