@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "P76151636",
+ "email": "p76151636@gs.ncku.edu.tw",
+ "head": "792ca36d3265066f7d7979551522eb2bd784b8a8",
+ "base": "f162c8deddae6337226b9194704d6bbddf178487",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala"
+ ],
+ "change_sha256": "a8c5ccc4213b0038d028b02d33df6e2b77ea06cae2bbcaaea6dd8b646dfc8aaf",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Vga.scala",
+   "line": 217,
+   "exercise": "5.7",
+   "quote": "  io.video.active := RegEnable(h_active && v_active, false.B, tick)",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "Input: `h = 640, v = 100, tick = true`.\n\nOutput: `io.video.active = false` because `h_active` is false.\n\nFailure: The VGA test fails because the active signal is not aligned with the pixel data, causing pixels to appear in the blanking area."
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+   "line": 174,
+   "exercise": "5.2",
+   "quote": "  ar_kept  := io.slave.ar.valid && !io.slave.ar.ready",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "`ar_kept` stays true while `valid = 1` and `ready = 0`, keeping the same master selected until accepted. Using `fire` would switch masters too early."
+  }
+ ],
+ "answered_at": "2026-12-26T20:50:12+0800"
+}
